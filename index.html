@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare Indian payment methods like UPI, Credit Cards, Net Banking to find the best option.">
+  <title>PayCompare - E-Payment Comparison Tool</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Icons (Lucide) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="background-effects">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar glass">
+    <div class="nav-container">
+      <div class="logo">
+        <i data-lucide="wallet" class="logo-icon"></i>
+        <span>PayCompare</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-btn active" data-target="home">Home</a></li>
+        <li><a href="#" class="nav-btn" data-target="compare">Compare</a></li>
+        <li><a href="#" class="nav-btn" data-target="about">About</a></li>
+      </ul>
+      <div class="mobile-menu-btn">
+        <i data-lucide="menu"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav glass">
+    <ul class="mobile-links">
+      <li><a href="#" class="nav-btn active" data-target="home">Home</a></li>
+      <li><a href="#" class="nav-btn" data-target="compare">Compare</a></li>
+      <li><a href="#" class="nav-btn" data-target="about">About</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Home Page -->
+    <section id="home" class="page active">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            India's Leading Payment Analytics
+          </div>
+          <h1 class="gradient-text">Find the Perfect Way to Pay.</h1>
+          <p class="subtitle">Compare UPI, Credit Cards, Net Banking and more. Discover the fastest, cheapest, and most secure transaction methods for your needs.</p>
+          <div class="hero-buttons">
+            <button class="btn-primary start-compare-btn">
+              Start Comparing <i data-lucide="arrow-right"></i>
+            </button>
+            <button class="btn-secondary nav-btn" data-target="about">
+              Learn More
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="floating-cards">
+            <div class="float-card glass card-1">
+              <div class="card-icon"><i data-lucide="smartphone"></i></div>
+              <div class="card-info">
+                <h4>UPI Payment</h4>
+                <p>Instant • Free</p>
+              </div>
+            </div>
+            <div class="float-card glass card-2">
+              <div class="card-icon"><i data-lucide="credit-card"></i></div>
+              <div class="card-info">
+                <h4>Credit Card</h4>
+                <p>Rewards • 1.5% Fee</p>
+              </div>
+            </div>
+            <div class="float-card glass card-3">
+              <div class="card-icon"><i data-lucide="shield-check"></i></div>
+              <div class="card-info">
+                <h4>Secure</h4>
+                <p>256-bit Encryption</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-section">
+        <div class="feature-card glass">
+          <div class="feature-icon"><i data-lucide="zap"></i></div>
+          <h3>Lightning Fast</h3>
+          <p>Analyze transaction speeds and success rates across different networks.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon"><i data-lucide="lock"></i></div>
+          <h3>Bank-Grade Security</h3>
+          <p>Understand the safety measures and fraud protection of each method.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon"><i data-lucide="bar-chart-3"></i></div>
+          <h3>Cost Transparency</h3>
+          <p>Zero hidden fees. Compare MDR and extra transaction charges instantly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare Page -->
+    <section id="compare" class="page">
+      <div class="page-header">
+        <h2 class="gradient-text">Compare Methods</h2>
+        <p>Select the payment options below to see how they stack up against each other.</p>
+      </div>
+
+      <div class="dashboard">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar glass">
+          <div class="filter-section">
+            <h3><i data-lucide="filter"></i> Filter Methods</h3>
+            <div class="checkbox-group" id="method-filters">
+              <!-- Checkboxes generated by JS -->
+            </div>
+          </div>
+          
+          <div class="filter-section">
+            <h3><i data-lucide="sort-asc"></i> Highlight Best For</h3>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="priority" value="speed" checked>
+                <span class="custom-radio"></span> Processing Speed
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="priority" value="cost">
+                <span class="custom-radio"></span> Lowest Cost
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="priority" value="security">
+                <span class="custom-radio"></span> Maximum Security
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <div class="dashboard-content">
+          <!-- Dynamic Best Option Highlight -->
+          <div id="best-option-card" class="best-option glass">
+            <div class="best-header">
+              <div class="best-badge"><i data-lucide="award"></i> Recommended Option</div>
+            </div>
+            <div class="best-body">
+              <div class="best-icon-wrapper">
+                <i id="best-icon" data-lucide="smartphone"></i>
+              </div>
+              <div class="best-text">
+                <h3 id="best-title">UPI</h3>
+                <p id="best-description">Based on your priority (Speed), UPI is the fastest and most efficient payment method.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="table-wrapper glass">
+            <table id="compare-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Transaction Fee</th>
+                  <th>Processing Speed</th>
+                  <th>Availability</th>
+                  <th>Security Level</th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+                <!-- Rows generated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Chart Area -->
+          <div class="chart-wrapper glass">
+            <div class="chart-header">
+              <h3>Performance Visualization</h3>
+            </div>
+            <div class="canvas-container">
+              <canvas id="comparisonChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+      <div class="page-header">
+        <h2 class="gradient-text">Understanding Indian Payments</h2>
+        <p>A deep dive into the financial infrastructure powering digital India.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card glass">
+          <div class="about-icon-wrapper upi-color"><i data-lucide="smartphone"></i></div>
+          <h3>UPI (Unified Payments Interface)</h3>
+          <p>Developed by NPCI, UPI has revolutionized Indian payments. It allows instant money transfer directly between bank accounts using a Virtual Payment Address (VPA) or phone number.</p>
+          <ul class="about-list">
+            <li><i data-lucide="check-circle-2"></i> Operates 24/7/365</li>
+            <li><i data-lucide="check-circle-2"></i> Zero MDR for basic transactions</li>
+            <li><i data-lucide="check-circle-2"></i> Over 10+ Billion monthly transactions</li>
+          </ul>
+        </div>
+
+        <div class="about-card glass">
+          <div class="about-icon-wrapper card-color"><i data-lucide="credit-card"></i></div>
+          <h3>Credit & Debit Cards</h3>
+          <p>Operating on networks like RuPay, Visa, and Mastercard. While debit cards deduct money instantly, credit cards offer a credit line. They are widely accepted globally.</p>
+          <ul class="about-list">
+            <li><i data-lucide="check-circle-2"></i> Reward points & cashbacks</li>
+            <li><i data-lucide="check-circle-2"></i> Chargeback protection</li>
+            <li><i data-lucide="check-circle-2"></i> Incurs Merchant Discount Rate (MDR)</li>
+          </ul>
+        </div>
+
+        <div class="about-card glass">
+          <div class="about-icon-wrapper bank-color"><i data-lucide="landmark"></i></div>
+          <h3>Net Banking (NEFT/IMPS/RTGS)</h3>
+          <p>Direct bank-to-bank transfers portal. Ideal for high-value transactions that exceed UPI limits, offering robust security through multiple authentication layers.</p>
+          <ul class="about-list">
+            <li><i data-lucide="check-circle-2"></i> Highest transaction limits</li>
+            <li><i data-lucide="check-circle-2"></i> Highly secure (2FA required)</li>
+            <li><i data-lucide="check-circle-2"></i> Excellent for corporate payments</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass footer">
+    <div class="footer-content">
+      <div class="logo">
+        <i data-lucide="wallet"></i>
+        <span>PayCompare</span>
+      </div>
+      <p>&copy; 2026 PayCompare. Educational purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
